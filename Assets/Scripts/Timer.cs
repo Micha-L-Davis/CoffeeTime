@@ -49,7 +49,6 @@ namespace eMeLDi.CoffeeTime
 
         private void Start()
         {
-            Screen.sleepTimeout = SleepTimeout.NeverSleep;
             systemTimer = new System.Timers.Timer(10);
             systemTimer.Elapsed += DecrementTimer;
             ResetTimer();
@@ -72,8 +71,8 @@ namespace eMeLDi.CoffeeTime
         {
             if (_timerIsRunning)
             {
-                UpdateTimerDisplay();
                 CheckStatus();
+                UpdateTimerDisplay();
             }
         }
 
@@ -145,6 +144,7 @@ namespace eMeLDi.CoffeeTime
             if (_hundredthSeconds <= 0 && _seconds <= 0 && _minutes <= 0)
             {
                 _hundredthSeconds = 0;
+                Screen.sleepTimeout = SleepTimeout.SystemSetting;
                 systemTimer.Stop();
                 _resetButton.interactable = true;
                 _timerIsRunning = false;
@@ -157,6 +157,7 @@ namespace eMeLDi.CoffeeTime
         {
             if (!_timerIsRunning)
             {
+                Screen.sleepTimeout = SleepTimeout.NeverSleep;
                 _resetButton.interactable = false;
                 systemTimer.Start();
                 _audioSource.PlayOneShot(_startAudio);
@@ -164,6 +165,7 @@ namespace eMeLDi.CoffeeTime
             }
             else
             {
+                Screen.sleepTimeout = SleepTimeout.SystemSetting;
                 _resetButton.interactable = true;
                 systemTimer.Stop();
                 _audioSource.PlayOneShot(_stopAudio);

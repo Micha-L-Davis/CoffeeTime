@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,12 +10,14 @@ namespace eMeLDi.CoffeeTime
     public class Calculator : MonoBehaviour
     {
         [Header("Input Fields")]
+        //[SerializeField]
+        //TMP_InputField _ratioInputA;
         [SerializeField]
-        TMP_InputField _ratioInputA;
+        Slider _strengthSlider;
         [SerializeField]
-        TMP_InputField _ratioInputB;
+        List<Toggle> _cupsSelectors = new();
         [SerializeField]
-        TMP_InputField _numCupsInput;
+        Toggle _currentSelection;
         [SerializeField]
         TMP_InputField _coffeeGramsInput;
         [SerializeField]
@@ -29,62 +32,106 @@ namespace eMeLDi.CoffeeTime
         TMP_Text _secondPourText;
 
         [Header("Raw Data")]
+        //[SerializeField]
+        //float _ratioQuantityA;
         [SerializeField]
-        float _ratioQuantityA;
+        int _strength;
+        int _numCups;
         [SerializeField]
-        float _ratioQuantityB;
-        float _numCups;
+        int _coffeeGrams;
         [SerializeField]
-        float _coffeeGrams;
-        [SerializeField]
-        float _waterGrams;
+        int _waterGrams;
         [SerializeField, Space, Tooltip("Represents volume in ml. Default is 356ml (12oz).")]
-        float _cupVolume = 356.0f;
+        int _cupVolume = 356;
 
         private void Start()
         {
             ReadValues();
+            Calculate();
         }
 
         private void ReadValues()
         {
-            _ratioQuantityA = float.Parse(_ratioInputA.text);
-            _ratioQuantityB = float.Parse(_ratioInputB.text);
-            _numCups = float.Parse(_numCupsInput.text);
-            _coffeeGrams = float.Parse(_coffeeGramsInput.text);
-            _waterGrams = float.Parse(_waterGramsInput.text);
+            //_ratioQuantityA = float.Parse(_ratioInputA.text);
+            _strength = Mathf.RoundToInt(_strengthSlider.value);
+            _numCups = _cupsSelectors
+                    .Where(selector => selector.isOn)
+                    .Select(item => int.Parse(item.GetComponentInChildren<TMP_Text>().text))
+                    .First();
+            _coffeeGrams = int.Parse(_coffeeGramsInput.text);
+            _waterGrams = int.Parse(_waterGramsInput.text);
         }
 
-        public void WaterPerCup()
+        private void Calculate()
+        {
+            // disable listeners
+            _waterGramsInput.onValueChanged.RemoveAllListeners();
+            _coffeeGramsInput.onValueChanged.RemoveAllListeners();
+
+            float ratio = 1 / (float)_strength;
+            _waterGrams = _numCups * _cupVolume;
+            float coffee = ratio * _waterGrams;
+            _coffeeGrams = Mathf.RoundToInt(coffee);
+
+            Debug.Log($"{coffee} = {_waterGrams} * {ratio} ");
+
+            _coffeeGramsInput.text = _coffeeGrams.ToString();
+            int bloomPortion = Mathf.RoundToInt(_coffeeGrams * 2.5f);
+            _bloomText.text = $"Bloom (to {bloomPortion})";
+
+            _waterGramsInput.text = _waterGrams.ToString();
+            int firstPortion = Mathf.RoundToInt(_waterGrams * 0.6f);
+            _firstPourText.text = $"First Pour (to {firstPortion})";
+            _secondPourText.text = $"Second Pour (to {_waterGrams})";
+
+            // enable listeners
+            _waterGramsInput.onValueChanged.AddListener(OnWaterChange);
+            _coffeeGramsInput.onValueChanged.AddListener(OnGroundsChange);
+        }
+
+        public void UpdateStrength()
+        {
+            Debug.Log("Changing strength of coffee");
+            ReadValues();
+            Calculate();
+        }
+
+        public void OnCupsChange(Toggle triggeredToggle)
         {
             Debug.Log("Changing number of cups.");
             ReadValues();
-            _waterGrams = _numCups * _cupVolume;
-            _waterGramsInput.text = System.Convert.ToString(_waterGrams);
-            var firstPortion = _waterGrams * 0.6f;
-            _firstPourText.text = "First Pour (to " + firstPortion + ")";
-            _secondPourText.text = "Second Pour (to " + _waterGrams + ")";
+            Calculate();
         }
 
-        public void UpdateCoffeeGrounds()
+        public void OnWaterChange(string _)
         {
+            _coffeeGramsInput.onValueChanged.RemoveAllListeners();
+
             Debug.Log("Updating Coffee Amount.");
             ReadValues();
-            _coffeeGrams = _waterGrams * _ratioQuantityA / _ratioQuantityB;
-            _coffeeGramsInput.text = System.Convert.ToString(Mathf.RoundToInt(_coffeeGrams));
-            var bloomPortion = _coffeeGrams * 2.5;
-            _bloomText.text = "Bloom (to " + bloomPortion + ")";
+            float ratio = 1 / (float)_strength;
+            float coffee = ratio * _waterGrams;
+            _coffeeGrams = Mathf.RoundToInt(coffee);
+            _coffeeGramsInput.text = Mathf.RoundToInt(_coffeeGrams).ToString();
+            int bloomPortion = Mathf.RoundToInt(_coffeeGrams * 2.5f);
+            _bloomText.text = $"Bloom (to {bloomPortion})";
+
+            _coffeeGramsInput.onValueChanged.AddListener(OnGroundsChange);
         }
 
-        public void UpdateWater()
+        public void OnGroundsChange(string _)
         {
+            _waterGramsInput.onValueChanged.RemoveAllListeners();
+
             Debug.Log("Updating Water Amount.");
             ReadValues();
-            _waterGrams = _coffeeGrams * _ratioQuantityB / _ratioQuantityA;
-            _waterGramsInput.text = System.Convert.ToString(_waterGrams);
-            var firstPortion = _waterGrams * 0.6f;
-            _firstPourText.text = "First Pour (to " + firstPortion + ")";
-            _secondPourText.text = "Second Pour (to " + _waterGrams + ")";
+            _waterGrams = _coffeeGrams * _strength;
+            _waterGramsInput.text = _waterGrams.ToString();
+            int firstPortion = Mathf.RoundToInt(_waterGrams * 0.6f);
+            _firstPourText.text = $"First Pour (to {firstPortion})";
+            _secondPourText.text = $"Second Pour (to {_waterGrams})";
+
+            _waterGramsInput.onValueChanged.AddListener(OnWaterChange);
         }
     }
 }
