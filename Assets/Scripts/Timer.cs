@@ -47,9 +47,11 @@ namespace eMeLDi.CoffeeTime
         [SerializeField]
         Button _resetButton;
 
+        [SerializeField]
+        GameObject _calculatorPanel;
+
         private void Start()
         {
-            Screen.sleepTimeout = SleepTimeout.NeverSleep;
             systemTimer = new System.Timers.Timer(10);
             systemTimer.Elapsed += DecrementTimer;
             ResetTimer();
@@ -72,8 +74,8 @@ namespace eMeLDi.CoffeeTime
         {
             if (_timerIsRunning)
             {
-                UpdateTimerDisplay();
                 CheckStatus();
+                UpdateTimerDisplay();
             }
         }
 
@@ -84,55 +86,74 @@ namespace eMeLDi.CoffeeTime
             _hundredthSecondsText.text = _hundredthSeconds.ToString("D2");
         }
 
+        private bool BloomHasStarted => _minutes == 3 && _seconds <= 59 && _seconds > 45;
+        private bool IsWaitingForFirstPour => _minutes == 3 && _seconds <= 45 && _seconds > 30;
+        private bool IsTimeToWarnForFirstPour => _minutes == 3 && _seconds == 34 && _hundredthSeconds <= 50;
+        private bool FirstPourHasStarted => _minutes == 3 && _seconds <= 29 && _seconds > 0;
+        private bool IsWaitingForSecondPour => _minutes == 2 && _seconds <= 59 && _seconds > 30;
+        private bool IsTimeToWarnForSecondPour => _minutes == 2 && _seconds == 34 && _hundredthSeconds <= 50;
+        private bool SecondPourHasStarted => _minutes == 2 && _seconds <= 30 && _seconds > 0;
+        private bool IsTimeToWaitForTheEnd => _minutes <= 1 && _seconds <= 59;
+        private bool TimeHasExpired => _hundredthSeconds <= 0 && _seconds <= 0 && _minutes <= 0;
+
         private void CheckStatus()
         {
-            if (_minutes == 3 && _seconds <= 59 && _seconds > 45)
+            if (BloomHasStarted && !_bloomText.isActiveAndEnabled)
             {
                 _bloomText.gameObject.SetActive(true);
             }
-            if (_minutes == 3 && _seconds <= 45 && _seconds > 30)
+            if (IsWaitingForFirstPour)
             {
-                _bloomText.gameObject.SetActive(false);
-                _waitText.gameObject.SetActive(true);
+                if (_bloomText.isActiveAndEnabled)
+                    _bloomText.gameObject.SetActive(false);
+                if (!_waitText.isActiveAndEnabled)
+                    _waitText.gameObject.SetActive(true);
+
                 if (!_audioSource.isPlaying && !_waitHasPlayed)
                 {
                     _waitHasPlayed = true;
                     _audioSource.PlayOneShot(_waitAudio);
                 }
             }
-            if (_minutes == 3 && _seconds == 34 && _hundredthSeconds <= 50)
+            if (IsTimeToWarnForFirstPour)
             {
                 if (!_audioSource.isPlaying)
                     _audioSource.PlayOneShot(_warningAudio);
                 _waitHasPlayed = false;
             }
-            if (_minutes == 3 && _seconds <= 29 && _seconds > 0)
+            if (FirstPourHasStarted)
             {
-                _waitText.gameObject.SetActive(false);
-                _firstPourText.gameObject.SetActive(true);
+                if (_waitText.isActiveAndEnabled)
+                    _waitText.gameObject.SetActive(false);
+                if (!_firstPourText.isActiveAndEnabled)
+                    _firstPourText.gameObject.SetActive(true);
             }
-            if (_minutes == 2 && _seconds <= 59 && _seconds > 30)
+            if (IsWaitingForSecondPour)
             {
-                _firstPourText.gameObject.SetActive(false);
-                _waitText.gameObject.SetActive(true);
+                if (_firstPourText.isActiveAndEnabled)
+                    _firstPourText.gameObject.SetActive(false);
+                if (!_waitText.isActiveAndEnabled)
+                    _waitText.gameObject.SetActive(true);
                 if (!_audioSource.isPlaying && !_waitHasPlayed)
                 {
                     _waitHasPlayed = true;
                     _audioSource.PlayOneShot(_waitAudio);
                 }
             }
-            if (_minutes == 2 && _seconds == 34 && _hundredthSeconds <= 50)
+            if (IsTimeToWarnForSecondPour)
             {
                 if (!_audioSource.isPlaying)
                     _audioSource.PlayOneShot(_warningAudio);
             }
-            if (_minutes == 2 && _seconds <= 30 && _seconds > 0)
+            if (SecondPourHasStarted)
             {
-                _waitText.gameObject.SetActive(false);
-                _secondPourText.gameObject.SetActive(true);
+                if (_waitText.isActiveAndEnabled)
+                    _waitText.gameObject.SetActive(false);
+                if (!_secondPourText.isActiveAndEnabled)
+                    _secondPourText.gameObject.SetActive(true);
                 _waitHasPlayed = false;
             }
-            if (_minutes <= 1 && _seconds <= 59)
+            if (IsTimeToWaitForTheEnd)
             {
                 _secondPourText.gameObject.SetActive(false);
                 if (!_audioSource.isPlaying && !_waitHasPlayed)
@@ -142,9 +163,10 @@ namespace eMeLDi.CoffeeTime
                 }
             }
 
-            if (_hundredthSeconds <= 0 && _seconds <= 0 && _minutes <= 0)
+            if (TimeHasExpired)
             {
                 _hundredthSeconds = 0;
+                Screen.sleepTimeout = SleepTimeout.SystemSetting;
                 systemTimer.Stop();
                 _resetButton.interactable = true;
                 _timerIsRunning = false;
@@ -157,16 +179,20 @@ namespace eMeLDi.CoffeeTime
         {
             if (!_timerIsRunning)
             {
+                Screen.sleepTimeout = SleepTimeout.NeverSleep;
                 _resetButton.interactable = false;
                 systemTimer.Start();
                 _audioSource.PlayOneShot(_startAudio);
+                _calculatorPanel.SetActive(false);
                 _timerIsRunning = true;
             }
             else
             {
+                Screen.sleepTimeout = SleepTimeout.SystemSetting;
                 _resetButton.interactable = true;
                 systemTimer.Stop();
                 _audioSource.PlayOneShot(_stopAudio);
+                _calculatorPanel.SetActive(true);
                 _timerIsRunning = false;
             }
         }
