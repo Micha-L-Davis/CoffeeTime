@@ -89,14 +89,14 @@ namespace eMeLDi.CoffeeTime
             _coffeeGramsInput.onValueChanged.AddListener(OnGroundsChange);
         }
 
-        public void UpdateStrength()
+        public void OnStrengthChange()
         {
             Debug.Log("Changing strength of coffee");
             ReadValues();
             Calculate();
         }
 
-        public void OnCupsChange(Toggle triggeredToggle)
+        public void OnCupsChange()
         {
             Debug.Log("Changing number of cups.");
             ReadValues();

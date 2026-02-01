@@ -3040,13 +3040,13 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 790514581}
         m_TargetAssemblyTypeName: eMeLDi.CoffeeTime.Calculator, Assembly-CSharp
         m_MethodName: OnCupsChange
-        m_Mode: 2
+        m_Mode: 1
         m_Arguments:
-          m_ObjectArgument: {fileID: 560407242}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Toggle, UnityEngine.UI
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -3622,13 +3622,13 @@ MonoBehaviour:
   m_MinValue: 15
   m_MaxValue: 19
   m_WholeNumbers: 1
-  m_Value: 16
+  m_Value: 17
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 790514581}
         m_TargetAssemblyTypeName: eMeLDi.CoffeeTime.Calculator, Assembly-CSharp
-        m_MethodName: UpdateStrength
+        m_MethodName: OnStrengthChange
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4581,13 +4581,13 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 790514581}
         m_TargetAssemblyTypeName: eMeLDi.CoffeeTime.Calculator, Assembly-CSharp
         m_MethodName: OnCupsChange
-        m_Mode: 2
+        m_Mode: 1
         m_Arguments:
-          m_ObjectArgument: {fileID: 1096975049}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Toggle, UnityEngine.UI
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -4947,13 +4947,13 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 790514581}
         m_TargetAssemblyTypeName: eMeLDi.CoffeeTime.Calculator, Assembly-CSharp
         m_MethodName: OnCupsChange
-        m_Mode: 2
+        m_Mode: 1
         m_Arguments:
-          m_ObjectArgument: {fileID: 1213374134}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Toggle, UnityEngine.UI
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -5869,7 +5869,7 @@ GameObject:
   - component: {fileID: 1476177769}
   - component: {fileID: 1476177768}
   m_Layer: 5
-  m_Name: Weak Label
+  m_Name: Mild Label
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5914,7 +5914,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Weak
+  m_text: Mild
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 65b0d27c28047674ba25eacedd0cc46b, type: 2}
   m_sharedMaterial: {fileID: 3476589963336378259, guid: 65b0d27c28047674ba25eacedd0cc46b, type: 2}
@@ -5941,7 +5941,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 94.85
+  m_fontSize: 95
   m_fontSizeBase: 51.5
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -6903,13 +6903,13 @@ MonoBehaviour:
   onValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 790514581}
         m_TargetAssemblyTypeName: eMeLDi.CoffeeTime.Calculator, Assembly-CSharp
         m_MethodName: OnCupsChange
-        m_Mode: 2
+        m_Mode: 1
         m_Arguments:
-          m_ObjectArgument: {fileID: 1822402248}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.UI.Toggle, UnityEngine.UI
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
