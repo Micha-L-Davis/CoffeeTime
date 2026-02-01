@@ -77,7 +77,7 @@ namespace eMeLDi.CoffeeTime
 
             _coffeeGramsInput.text = _coffeeGrams.ToString();
             int bloomPortion = Mathf.RoundToInt(_coffeeGrams * 2.5f);
-            _bloomText.text = $"Bloom (to {bloomPortion})";
+            _bloomText.text = $"Bloom (to ~{bloomPortion})";
 
             _waterGramsInput.text = _waterGrams.ToString();
             int firstPortion = Mathf.RoundToInt(_waterGrams * 0.6f);
@@ -107,7 +107,7 @@ namespace eMeLDi.CoffeeTime
         {
             _coffeeGramsInput.onValueChanged.RemoveAllListeners();
 
-            Debug.Log("Updating Coffee Amount.");
+            Debug.Log("Water changed. Updating Coffee Amount.");
             ReadValues();
             float ratio = 1 / (float)_strength;
             float coffee = ratio * _waterGrams;
@@ -123,13 +123,15 @@ namespace eMeLDi.CoffeeTime
         {
             _waterGramsInput.onValueChanged.RemoveAllListeners();
 
-            Debug.Log("Updating Water Amount.");
+            Debug.Log("Grounds changed. Updating Water Amount.");
             ReadValues();
             _waterGrams = _coffeeGrams * _strength;
             _waterGramsInput.text = _waterGrams.ToString();
             int firstPortion = Mathf.RoundToInt(_waterGrams * 0.6f);
             _firstPourText.text = $"First Pour (to {firstPortion})";
             _secondPourText.text = $"Second Pour (to {_waterGrams})";
+            int bloomPortion = Mathf.RoundToInt(_coffeeGrams * 2.5f);
+            _bloomText.text = $"Bloom (to {bloomPortion})";
 
             _waterGramsInput.onValueChanged.AddListener(OnWaterChange);
         }
